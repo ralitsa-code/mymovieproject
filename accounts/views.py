@@ -16,7 +16,7 @@ class RegisterAppUserView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        group = Group.objects.get(name='Members')
+        group, created = Group.objects.get_or_create(name='Members')
         self.object.groups.add(group)
         login(self.request, self.object, backend='accounts.backends.EmailBackend')
         return response

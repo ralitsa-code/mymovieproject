@@ -5,7 +5,7 @@ from django.views.generic import CreateView, UpdateView, DeleteView
 from movies.models import Movie
 from reviews.forms import ReviewForm, ReviewDeleteForm
 from reviews.models import Review
-
+from reviews.tasks import send_review_notification
 
 class ReviewCreateView(LoginRequiredMixin, CreateView):
     model = Review
@@ -22,6 +22,11 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
         movie = get_object_or_404(Movie, pk=self.kwargs.get('pk'))
         kwargs['movie'] = movie
         return kwargs
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        send_review_notification.delay(self.object.pk)
+        return response
 
 class ReviewUpdateView(LoginRequiredMixin, UpdateView):
     model = Review

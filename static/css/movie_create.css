@@ -157,3 +157,15 @@
     color: #FFFFFF;
     background-color: #A855F7;
 }
+
+/* Date input - dark theme */
+
+.movie-form input[type="date"] {
+    color-scheme: dark;
+}
+
+.movie-form input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+    cursor: pointer;
+}

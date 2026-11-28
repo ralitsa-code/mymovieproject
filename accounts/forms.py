@@ -30,6 +30,14 @@ class RegisterForm(DjangoUserCreationForm):
 
 
 class ProfileForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['date_of_birth'].widget = forms.DateInput(attrs={'type': 'date'})
+
     class Meta:
         model = Profile
         fields = ['first_name', 'last_name', 'date_of_birth', 'profile_picture']
+        labels = {
+            'profile_picture': 'Profile Picture URL',
+        }

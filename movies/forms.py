@@ -1,6 +1,5 @@
 from datetime import date
 from django import forms
-
 from common.forms import DisabledFieldsMixin
 from movies.models import Movie, Genre, Actor, Director
 
@@ -22,6 +21,14 @@ class MovieCreateForm(forms.ModelForm):
         if year > current_year:
             raise forms.ValidationError("Year cannot be in the future!")
         return year
+
+    def clean_picture(self):
+        picture = self.cleaned_data['picture']
+
+        if picture and picture.size > 5 * 1024 * 1024:
+            raise forms.ValidationError("Picture size exceeds 5MB!")
+
+        return picture
 
     class Meta:
         model = Movie
