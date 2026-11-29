@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from azure.identity import DefaultAzureCredential
 
 
 
@@ -125,6 +126,9 @@ DATABASES = {
         "PASSWORD": os.getenv("DB_PASSWORD"),
         "HOST": os.getenv("DB_HOST"),
         "PORT": os.getenv("DB_PORT"),
+        "OPTIONS": {
+            "sslmode": os.getenv("DB_SSLMODE", "prefer"),
+        }
     }
 }
 
@@ -179,10 +183,23 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-STORAGES = {
-    'default': {
+if DEBUG:
+    DEFAULT_STORAGE = {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
-    },
+    }
+else:
+    DEFAULT_STORAGE = {
+        'BACKEND': 'storages.backends.azure_storage.AzureStorage',
+        'OPTIONS': {
+            'token_credential': DefaultAzureCredential(),
+            'account_name': 'mymoviestorage2026',
+            'azure_container': 'media',
+            'expiration_secs': 3600,
+        },
+    }
+
+STORAGES = {
+    'default': DEFAULT_STORAGE,
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
