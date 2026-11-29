@@ -35,6 +35,14 @@ ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS").split(',')
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
 
+CELERY_BROKER_USE_SSL = {
+    "ssl_cert_reqs": "required",
+}
+
+CELERY_REDIS_BACKEND_USE_SSL = {
+    "ssl_cert_reqs": "required",
+}
+
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 
