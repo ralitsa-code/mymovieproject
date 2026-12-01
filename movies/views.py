@@ -24,14 +24,14 @@ class HomeView(TemplateView):
         context['movies'] = (
             Movie.objects
             .filter(status=Movie.APPROVED)
-            .order_by('-id')[:3]
+            .order_by('-id')[:5]
         )
 
         context['top_movies'] = (
             Movie.objects
             .filter(status=Movie.APPROVED, review__isnull=False)
             .annotate(avg_rating = Avg('review__rating'))
-            .order_by('-avg_rating')[:3]
+            .order_by('-avg_rating')[:5]
         )
 
         return context
