@@ -46,8 +46,15 @@ class MovieListView(ListView):
 
         search = self.request.GET.get('search', '').strip()
         if search:
-            searched_movies = approved_movies.filter(title__icontains=search)
-            return searched_movies
+            approved_movies = approved_movies.filter(title__icontains=search)
+
+
+        sort_by_year = self.request.GET.get('sort', '')
+
+        if sort_by_year == 'year_desc':
+            approved_movies = approved_movies.order_by('-year')
+        elif sort_by_year == 'year_asc':
+            approved_movies = approved_movies.order_by('year')
 
         return approved_movies
 

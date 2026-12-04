@@ -18,7 +18,10 @@
                 <article class="movie-card">
                     <div class="movie-poster">
                         {% if movie.picture %}
+                            <a href="{% url 'movie-detail' movie.pk %}">
                             <img src="{{ movie.picture.url }}" alt="{{ movie.title }}">
+                            </a>
+
                         {% else %}
                             <div class="no-poster">No poster available</div>
                         {% endif %}
