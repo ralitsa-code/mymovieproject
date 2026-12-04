@@ -42,7 +42,13 @@ class MovieListView(ListView):
     context_object_name = 'movies'
 
     def get_queryset(self):
-        approved_movies = super( ).get_queryset().filter(status=Movie.APPROVED)
+        approved_movies = super().get_queryset().filter(status=Movie.APPROVED)
+
+        search = self.request.GET.get('search', '').strip()
+        if search:
+            searched_movies = approved_movies.filter(title__icontains=search)
+            return searched_movies
+
         return approved_movies
 
 

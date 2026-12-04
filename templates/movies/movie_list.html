@@ -9,12 +9,18 @@
     <section class="movies-section">
         <div class="container">
             <h1>Discover Movies</h1>
+            <form method="get" class="movie-search">
+                <input name="search" value="{{ request.GET.search }}">
+                <button>Search</button>
+            </form>
 
             <div class="movies-grid">
                 {% for movie in movies %}
                     <article class="movie-card">
                         <div class="movie-poster">
-                            <img src="{{ movie.picture.url }}" alt="{{ movie.title }}">
+                            <a href="{% url 'movie-detail' movie.pk %}">
+                                <img src="{{ movie.picture.url }}" alt="{{ movie.title }}">
+                            </a>
                         </div>
 
                         <div class="movie-info">

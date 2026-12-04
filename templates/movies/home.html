@@ -4,144 +4,148 @@
 
 {% block content %}
 
-<section class="hero">
-    <div class="container hero-content">
+    <section class="hero">
+        <div class="container hero-content">
 
-        <span class="hero-label">YOUR WORLD OF CINEMA</span>
+            <span class="hero-label">YOUR WORLD OF CINEMA</span>
 
-        <h1>
-            Discover. Share.
-            <span>Get Inspired.</span>
-        </h1>
+            <h1>
+                Discover. Share.
+                <span>Get Inspired.</span>
+            </h1>
 
-        <p>
-            Share your favorite movies, discover new titles
-            and see what other movie lovers are watching.
-        </p>
+            <p>
+                Share your favorite movies, discover new titles
+                and see what other movie lovers are watching.
+            </p>
 
-        <div class="hero-actions">
-            <a href="{% url 'movie-list' %}" class="button button-primary">
-                Explore Movies
-            </a>
-
-            {% if not user.is_authenticated %}
-                <a href="{% url 'register' %}" class="button button-outline">
-                    Join the Community
+            <div class="hero-actions">
+                <a href="{% url 'movie-list' %}" class="button button-primary">
+                    Explore Movies
                 </a>
-            {% endif %}
-        </div>
 
-    </div>
-</section>
-
-
-<!-- Recently Shared Movies -->
-<section class="movies-section">
-    <div class="container">
-
-        <div class="section-heading">
-            <div>
-                <span class="section-label">MOVIE COMMUNITY</span>
-                <h2>Recently Shared Movies</h2>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="button button-outline">
+                        Join the Community
+                    </a>
+                {% endif %}
             </div>
 
-            <a href="{% url 'movie-list' %}" class="see-all">
-                View All →
-            </a>
         </div>
+    </section>
 
-        <div class="movies-grid">
 
-            {% for movie in movies %}
-                <article class="movie-card">
+    <!-- Recently Shared Movies -->
+    <section class="movies-section">
+        <div class="container">
 
-                    {% if movie.picture %}
-                        <img src="{{ movie.picture.url }}"
-                             alt="{{ movie.title }}"
-                             class="movie-poster">
-                    {% else %}
-                        <div class="movie-poster-placeholder">
-                            <span>▶</span>
-                        </div>
-                    {% endif %}
-
-                    <div class="movie-info">
-                        <h3><a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a></h3>
-
-                        {% if movie.year %}
-                            <span class="movie-year">{{ movie.year }}</span>
-                        {% endif %}
-
-                        <p>{{ movie.description|truncatewords:20 }}</p>
-                    </div>
-
-                </article>
-
-            {% empty %}
-                <div class="empty-state">
-                    <h3>No movies shared yet.</h3>
-                    <p>Be the first to share your favorite movie!</p>
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">MOVIE COMMUNITY</span>
+                    <h2>Recently Shared Movies</h2>
                 </div>
-            {% endfor %}
 
-        </div>
-
-    </div>
-</section>
-
-
-<!-- Top Rated Movies -->
-<section class="movies-section">
-    <div class="container">
-
-        <div class="section-heading">
-            <div>
-                <span class="section-label">COMMUNITY FAVORITES</span>
-                <h2>Top Rated Movies</h2>
+                <a href="{% url 'movie-list' %}" class="see-all">
+                    View All →
+                </a>
             </div>
-        </div>
 
-        <div class="movies-grid">
+            <div class="movies-grid">
 
-            {% for movie in top_movies %}
-                <article class="movie-card">
+                {% for movie in movies %}
+                    <article class="movie-card">
 
-                    {% if movie.picture %}
-                        <img src="{{ movie.picture.url }}"
-                             alt="{{ movie.title  }}"
-                             class="movie-poster">
-                    {% else %}
-                        <div class="movie-poster-placeholder">
-                            <span>▶</span>
-                        </div>
-                    {% endif %}
-
-                    <div class="movie-info">
-                        <h3><a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a></h3>
-
-                        {% if movie.year %}
-                            <span class="movie-year">{{ movie.year }}</span>
+                        {% if movie.picture %}
+                            <a href="{% url 'movie-detail' movie.pk %}">
+                                <img src="{{ movie.picture.url }}"
+                                     alt="{{ movie.title }}"
+                                     class="movie-poster">
+                            </a>
+                        {% else %}
+                            <div class="movie-poster-placeholder">
+                                <span>▶</span>
+                            </div>
                         {% endif %}
 
-                        <p>{{ movie.description|truncatewords:20 }}</p>
+                        <div class="movie-info">
+                            <h3><a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a></h3>
 
-                        <span class="movie-rating">
+                            {% if movie.year %}
+                                <span class="movie-year">{{ movie.year }}</span>
+                            {% endif %}
+
+                            <p>{{ movie.description|truncatewords:20 }}</p>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>No movies shared yet.</h3>
+                        <p>Be the first to share your favorite movie!</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Top Rated Movies -->
+    <section class="movies-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">COMMUNITY FAVORITES</span>
+                    <h2>Top Rated Movies</h2>
+                </div>
+            </div>
+
+            <div class="movies-grid">
+
+                {% for movie in top_movies %}
+                    <article class="movie-card">
+
+                        {% if movie.picture %}
+                            <a href="{% url 'movie-detail' movie.pk %}">
+                                <img src="{{ movie.picture.url }}"
+                                     alt="{{ movie.title }}"
+                                     class="movie-poster">
+                            </a>
+                        {% else %}
+                            <div class="movie-poster-placeholder">
+                                <span>▶</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="movie-info">
+                            <h3><a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a></h3>
+
+                            {% if movie.year %}
+                                <span class="movie-year">{{ movie.year }}</span>
+                            {% endif %}
+
+                            <p>{{ movie.description|truncatewords:20 }}</p>
+
+                            <span class="movie-rating">
                             ★ {{ movie.avg_rating|floatformat:1 }} / 5
                         </span>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>No rated movies yet.</h3>
+                        <p>Be the first to rate a movie!</p>
                     </div>
+                {% endfor %}
 
-                </article>
-
-            {% empty %}
-                <div class="empty-state">
-                    <h3>No rated movies yet.</h3>
-                    <p>Be the first to rate a movie!</p>
-                </div>
-            {% endfor %}
+            </div>
 
         </div>
-
-    </div>
-</section>
+    </section>
 
 {% endblock %}
