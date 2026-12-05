@@ -29,6 +29,9 @@ https://github.com/ralitsa-code/mymovieproject
 - Edit and delete movies according to user permissions.
 - Add and manage genres, actors, and directors.
 - Movie submissions use a moderation workflow.
+- Search movies by title.
+- Sort movies by release year.
+- Clickable movie posters for quick access to movie details.
 
 ### Reviews
 - Registered users can submit movie reviews.
@@ -41,6 +44,7 @@ https://github.com/ralitsa-code/mymovieproject
 - Add and remove movies from favorites.
 - Maintain a personal watchlist.
 - Each user has their own favorites and watchlist.
+- Redirect to the respective list after adding a movie to favorites or watchlist.
 
 ### Content Moderation
 

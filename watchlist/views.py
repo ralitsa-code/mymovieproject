@@ -26,7 +26,7 @@ class WatchlistAddView(LoginRequiredMixin, View):
             movie=movie,
         )
 
-        return redirect('movie-detail', pk=movie.pk)
+        return redirect('watchlist')
 
 class WatchlistDeleteView(LoginRequiredMixin, DeleteView):
     model = Watchlist

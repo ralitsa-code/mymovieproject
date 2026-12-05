@@ -26,7 +26,7 @@ class FavoriteAddView(LoginRequiredMixin, View):
 
         Favorite.objects.get_or_create(user=request.user, movie=movie)
 
-        return redirect('movie-detail', pk=movie.pk)
+        return redirect('favorites')
 
 class FavoriteDeleteView(LoginRequiredMixin, DeleteView):
     model = Favorite
