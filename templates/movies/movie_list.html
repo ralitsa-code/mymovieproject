@@ -10,7 +10,7 @@
         <div class="container">
             <h1>Discover Movies</h1>
             <form method="get" class="movie-search">
-                <input name="search" value="{{ request.GET.search }}">
+                <input name="search" value="{{ request.GET.search }}" placeholder="Search movies">
                 <select name="sort">
                     <option value="year_desc"
                             {% if request.GET.sort == 'year_desc' %}selected{% endif %}>
