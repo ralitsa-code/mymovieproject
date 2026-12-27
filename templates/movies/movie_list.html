@@ -9,7 +9,7 @@
     <section class="movies-section">
         <div class="container">
             <h1>Discover Movies</h1>
-            <form method="get" class="movie-search">
+            <form class="movie-search" id="movie-search-form">
                 <input name="search" value="{{ request.GET.search }}" placeholder="Search movies">
                 <select name="sort">
                     <option value="year_desc"
@@ -25,47 +25,10 @@
                 <button type="submit">Search</button>
             </form>
 
-            <div class="movies-grid">
-                {% for movie in movies %}
-                    <article class="movie-card">
-                        <div class="movie-poster">
-                            <a href="{% url 'movie-detail' movie.pk %}">
-                                <img src="{{ movie.picture.url }}" alt="{{ movie.title }}">
-                            </a>
-                        </div>
-
-                        <div class="movie-info">
-                            <h2>
-                                <a href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a>
-                            </h2>
-                            <p class="movie-year">{{ movie.year }}</p>
-
-                            <p>
-                                <strong>Genre:</strong>
-                                {% for genre in movie.genre.all %}
-                                    {{ genre.name }}{% if not forloop.last %}, {% endif %}
-                                {% empty %}
-                                    Not specified
-                                {% endfor %}
-                            </p>
-
-                            <p>
-                                <strong>Director:</strong>
-                                {% for director in movie.director.all %}
-                                    {{ director.first_name }}
-                                    {{ director.last_name }}{% if not forloop.last %}, {% endif %}
-                                {% empty %}
-                                    Not specified
-                                {% endfor %}
-                            </p>
-
-                            <p class="movie-description">{{ movie.description }}</p>
-                        </div>
-                    </article>
-                {% empty %}
-                    <p>No movies available yet.</p>
-                {% endfor %}
+            <div class="movies-grid" id="movies-container">
+                <p>Loading movies...</p>
             </div>
         </div>
     </section>
+    <script src="{% static 'js/movie_list.js' %}"></script>
 {% endblock %}
